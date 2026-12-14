@@ -1,0 +1,41 @@
+2026-12-15 04:27:33,434 - trainer - INFO - the number of parameters: 12312
+2026-12-15 04:27:33,434 - trainer - INFO - start training !!!!!
+2026-12-15 04:27:57,252 - trainer - INFO - Epoch [0/500]  Training QueryNet:  Q_loss: 34.19872368  Phy_loss: 0.47625009 
+2026-12-15 04:28:15,611 - trainer - INFO - Epoch [1/500]  Training QueryNet:  Q_loss: 11.80589205  Phy_loss: 0.61101447 
+2026-12-15 04:28:33,530 - trainer - INFO - Epoch [2/500]  Training QueryNet:  Q_loss: 11.45612708  Phy_loss: 0.70328024 
+2026-12-15 04:28:48,988 - trainer - INFO - Epoch [3/500]  Training QueryNet:  Q_loss: 10.83421046  Phy_loss: 0.64500272 
+2026-12-15 04:29:04,622 - trainer - INFO - Epoch [4/500]  Training QueryNet:  Q_loss: 11.15336805  Phy_loss: 0.58625927 
+2026-12-15 04:29:21,350 - trainer - INFO - Epoch [5/500]  Training QueryNet:  Q_loss: 10.70085440  Phy_loss: 0.54697758 
+2026-12-15 04:29:39,229 - trainer - INFO - Epoch [6/500]  Training QueryNet:  Q_loss: 11.06649020  Phy_loss: 0.50835074 
+2026-12-15 04:29:55,854 - trainer - INFO - Epoch [7/500]  Training QueryNet:  Q_loss: 11.22063778  Phy_loss: 0.59446403 
+2026-12-15 04:30:11,837 - trainer - INFO - Epoch [8/500]  Training QueryNet:  Q_loss: 11.05825172  Phy_loss: 0.49976324 
+2026-12-15 04:30:28,813 - trainer - INFO - Epoch [9/500]  Training QueryNet:  Q_loss: 11.09291492  Phy_loss: 0.44424095 
+2026-12-15 04:30:46,057 - trainer - INFO - Epoch [10/500]  Training CorrectNet:  c_loss: 276.04301063 
+2026-12-15 04:31:02,839 - trainer - INFO - Epoch [11/500]  Training CorrectNet:  c_loss: 16.62429620 
+2026-12-15 04:31:18,785 - trainer - INFO - Epoch [12/500]  Training CorrectNet:  c_loss: 15.02073029 
+2026-12-15 04:31:34,814 - trainer - INFO - Epoch [13/500]  Training CorrectNet:  c_loss: 14.15023138 
+2026-12-15 04:31:50,268 - trainer - INFO - Epoch [14/500]  Training CorrectNet:  c_loss: 14.42539175 
+2026-12-15 04:32:06,406 - trainer - INFO - Epoch [15/500]  Training CorrectNet:  c_loss: 13.33730157 
+2026-12-15 04:32:22,429 - trainer - INFO - Epoch [16/500]  Training CorrectNet:  c_loss: 13.36308832 
+2026-12-15 04:32:38,916 - trainer - INFO - Epoch [17/500]  Training CorrectNet:  c_loss: 15.10742865 
+2026-12-15 04:32:55,137 - trainer - INFO - Epoch [18/500]  Training CorrectNet:  c_loss: 14.40484625 
+2026-12-15 04:33:11,233 - trainer - INFO - Epoch [19/500]  Training CorrectNet:  c_loss: 15.31615784 
+2026-12-15 04:33:26,834 - trainer - INFO - Epoch [20/500]  Training QueryNet:  Q_loss: 11.12748650  Phy_loss: 0.47944520 
+2026-12-15 04:33:42,601 - trainer - INFO - Epoch [21/500]  Training QueryNet:  Q_loss: 11.22009045  Phy_loss: 0.35200038 
+2026-12-15 04:33:58,539 - trainer - INFO - Epoch [22/500]  Training QueryNet:  Q_loss: 10.76326061  Phy_loss: 0.29277997 
+2026-12-15 04:34:14,108 - trainer - INFO - Epoch [23/500]  Training QueryNet:  Q_loss: 10.95319297  Phy_loss: 0.25886114 
+2026-12-15 04:34:31,048 - trainer - INFO - Epoch [24/500]  Training QueryNet:  Q_loss: 11.02136205  Phy_loss: 0.23388628 
+2026-12-15 04:34:49,457 - trainer - INFO - Epoch [25/500]  Training QueryNet:  Q_loss: 10.74691959  Phy_loss: 0.20785301 
+2026-12-15 04:35:08,723 - trainer - INFO - Epoch [26/500]  Training QueryNet:  Q_loss: 10.44983380  Phy_loss: 0.18043050 
+2026-12-15 04:35:26,904 - trainer - INFO - Epoch [27/500]  Training QueryNet:  Q_loss: 10.10405768  Phy_loss: 0.18052490 
+2026-12-15 04:35:45,333 - trainer - INFO - Epoch [28/500]  Training QueryNet:  Q_loss: 10.81885845  Phy_loss: 0.16677541 
+2026-12-15 04:36:03,368 - trainer - INFO - Epoch [29/500]  Training QueryNet:  Q_loss: 10.57572228  Phy_loss: 0.16680878 
+2026-12-15 04:36:21,352 - trainer - INFO - Epoch [30/500]  Training CorrectNet:  c_loss: 18.25212323 
+2026-12-15 04:36:40,169 - trainer - INFO - Epoch [31/500]  Training CorrectNet:  c_loss: 16.41873868 
+2026-12-15 04:36:59,467 - trainer - INFO - Epoch [32/500]  Training CorrectNet:  c_loss: 15.49003440 
+2026-12-15 04:37:17,583 - trainer - INFO - Epoch [33/500]  Training CorrectNet:  c_loss: 20.40746877 
+2026-12-15 04:37:38,019 - trainer - INFO - Epoch [34/500]  Training CorrectNet:  c_loss: 19.31849130 
+2026-12-15 04:37:56,799 - trainer - INFO - Epoch [35/500]  Training CorrectNet:  c_loss: 13.36940429 
+2026-12-15 04:38:15,136 - trainer - INFO - Epoch [36/500]  Training CorrectNet:  c_loss: 14.35293781 
+2026-12-15 04:38:32,008 - trainer - INFO - Epoch [37/500]  Training CorrectNet:  c_loss: 17.48154101 
+2026-12-15 04:38:48,746 - trainer - INFO - Epoch [38/500]  Training CorrectNet:  c_loss: 18.50898801 
