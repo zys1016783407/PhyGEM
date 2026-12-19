@@ -69,9 +69,10 @@ class BaseTrainer():
         self._loss_fn = torch.nn.BCELoss()
         self._mse = masked_mse
         self._base_lr = base_lr
-        self._q_optimizer = torch.optim.AdamW(self.QueryNet.parameters(), base_lr)
-        self._c_optimizer = torch.optim.AdamW(self.CorrectNet.parameters(), base_lr)
-        self._lr_decay_ratio = lr_decay_ratio
+        self._pre_lr = base_lr * 10
+        #self._q_optimizer = torch.optim.AdamW(self.QueryNet.parameters(), self._base_lr)
+        #self._c_optimizer = torch.optim.AdamW(self.CorrectNet.parameters(), self._base_lr)   
+        self._lr_decay_ratio = 1 # No learning rate scheduling strategy
         self._steps = steps
         if lr_decay_ratio == 1:
             self._q_scheduler = None
@@ -309,18 +310,21 @@ class BaseTrainer():
             create_graph=True
         )[0]  # [b, t, n, 1]
         
-        if pre_train == 0:  #正式训练
+        if pre_train == 1:  #预训练
+            u,self.k,self.r = self.CorrectNet(grad_T_xx.detach(),y.detach())  
+            u,y = self._inverse_transform([u,y])
+            loss_c = self.mse(u[:,1:,self.sensor_num,:],y[:,1:,self.sensor_num,:])
+            loss_all = loss_c  
+        else: #正式训练
             u,self.k,self.r = self.CorrectNet(grad_T_xx.detach(),y_pred.detach())   
-        else: #预训练
-            u,self.k,self.r = self.CorrectNet(grad_T_xx.detach(),y.detach())   
+            u,y = self._inverse_transform([u,y])
+            loss_c = self.mse(u[:,1:,self.sensor_num,:],y[:,1:,self.sensor_num,:])
+            loss_p = torch.mean((grad_T_t - self.k * grad_T_xx - self.r)**2)
+            loss_all = loss_c + loss_p
        
-        u,y,y_pred = self._inverse_transform([u,y,y_pred])
-        loss_c = self.mse(u[:,1:,self.sensor_num,:],y[:,1:,self.sensor_num,:])
-    
-        loss_all = loss_c 
         
         self.c_optimizer.zero_grad() 
-        loss_c.backward()
+        loss_all.backward()
         self.c_optimizer.step()
         
         return loss_all.item()
@@ -337,8 +341,11 @@ class BaseTrainer():
         val_losses = [np.inf]
         saved_epoch = -1
         
-        ##########预训练################
-        for epoch in range(0):            
+        #### pre training ####  
+        ##larger lr for faster learning
+        self._q_optimizer = torch.optim.AdamW(self.QueryNet.parameters(), self._pre_lr)
+        self._c_optimizer = torch.optim.AdamW(self.CorrectNet.parameters(), self._pre_lr)             
+        for epoch in range(20):            
                             
             self.QueryNet.train()
             self.CorrectNet.train()
@@ -360,7 +367,7 @@ class BaseTrainer():
                 P_losses.append(p_loss)
         
             #val_loss = self.evaluate()
-            message = 'Epoch [{}/{}]  Pre-Training:  Q_loss: {:.8f}   C_loss: {:.8f} '.format(epoch, 50, np.mean(Q_losses),  np.mean(C_losses))
+            message = 'Epoch [{}/{}]  Pre-Training:  Q_loss: {:.8f}   C_loss: {:.8f} '.format(epoch, 30, np.mean(Q_losses),  np.mean(C_losses))
             self.logger.info(message)
             print(torch.mean(self.k),torch.mean(self.r))
             if True: 
@@ -371,16 +378,19 @@ class BaseTrainer():
                 self.q_scheduler.step()
                 self.c_scheduler.step()
                     
-
-
             if self.q_scheduler is None:
-                new_lr = self._base_lr
+                new_lr = self._pre_lr
             else:
                 new_lr = self.q_scheduler.get_last_lr()[0]
                 
         self.logger.info("start combine training")
 
         self.load_pre_model(self.save_path, self._n_exp)
+        
+        #### combine training ####
+        ## lower lr for fine-tuning
+        self._q_optimizer = torch.optim.AdamW(self.QueryNet.parameters(), self._base_lr)
+        self._c_optimizer = torch.optim.AdamW(self.CorrectNet.parameters(), self._base_lr)     
         
         train_q = True         # 当前训练 QueryNet 还是 CorrectNet
         
@@ -550,7 +560,7 @@ class BaseTrainer():
         sim2_preds = torch.cat(sim2_preds, dim=0)
         sim3_preds = torch.cat(sim3_preds, dim=0)
         
-        test_sensor = 4
+        test_sensor = 5
         show_label = labels[:,0,test_sensor,0].reshape(labels.shape[0]).detach().numpy() #[B,T,N,C]
         show_pred = preds[:,0,test_sensor,0].reshape(preds.shape[0]).detach().numpy()
         show_u_label = labels[:,11,test_sensor,0].reshape(labels.shape[0]).detach().numpy()  #列名：Truth
@@ -567,7 +577,7 @@ class BaseTrainer():
             'PINN(k=0.3)': show_sim3_pred,
         })
 
-        df.to_csv('sensor{}.csv'.format(test_sensor), index=False)
+        #df.to_csv('sensor{}.csv'.format(test_sensor), index=False)
         
         #test=pd.DataFrame(data=show_label)#将数据放进表格
         #test.to_csv('./logs/jc_data/mymodel3/64-0.3/label_7.csv') #数据存入csv,存储位置及文件名称

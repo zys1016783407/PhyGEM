@@ -24,7 +24,7 @@ def get_public_config():
                         help='which model to train')
     parser.add_argument('--dropout', type=float, default=0.3)
     parser.add_argument('--n_hidden', type=int, default=64)
-    parser.add_argument('--base_lr', type=float, default=1e-3)
+    parser.add_argument('--base_lr', type=float, default=1e-4)
     parser.add_argument('--lr_decay_ratio', type=float, default=1)
 
     # data
@@ -38,7 +38,7 @@ def get_public_config():
     parser.add_argument('--hidden_channels', type=list, default=[32, 64, 32])
 
     # training
-    parser.add_argument('--max_epochs', type=int, default=500) 
+    parser.add_argument('--max_epochs', type=int, default=100) 
     parser.add_argument('--patience', type=int, default=200)
 
     # test
